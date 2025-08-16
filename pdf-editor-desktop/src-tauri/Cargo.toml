@@ -1,0 +1,76 @@
+[package]
+name = "pdf-editor-desktop"
+version = "0.1.0"
+authors = ["openhands <openhands@all-hands.dev>"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "1"
+
+[dependencies]
+anyhow = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+base64 = "0.22"
+sha2 = "0.10"
+hkdf = "0.12"
+aes-gcm = { version = "0.10", features = ["aes"] }
+aead = "0.5"
+getrandom = "0.2"
+hex = "0.4"
+
+# Crypto password hashing and JWT
+bcrypt = "0.15"
+jsonwebtoken = { version = "9", default-features = false, features = ["use_pem"] }
+
+# SQLite
+rusqlite = { version = "0.31", features = ["bundled", "chrono"] }
+r2d2 = "0.8"
+r2d2_sqlite = "0.23"
+
+# OS paths
+directories = "5"
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+urlencoding = "2"
+
+# File ops
+tempfile = "3"
+walkdir = "2"
+which = "6"
+
+# PDF helpers (used where possible)
+# We primarily shell out to system tools (qpdf, ghostscript, poppler) for reliability
+
+# OCR
+leptess = "0.14"
+
+# Images to PDF
+image = "0.25"
+printpdf = "0.7"
+
+# Tauri
+tauri = { version = "1", features = [
+  "clipboard-all",
+  "dialog-all",
+  "fs-all",
+  "path-all",
+  "shell-all",
+  "window-all",
+  "http-all"
+] }
+
+tauri-plugin-log = "0.4"
+
+tauri-plugin-single-instance = "1"
+
+keyring = "2"
+
+[features]
+default = ["custom-protocol"]
+# This is required by Tauri to serve the frontend assets
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/v1/tooling/cli/schema.json",
+  "package": {
+    "productName": "PDF Editor",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "windows": [
+      {
+        "title": "PDF Editor",
+        "width": 1200,
+        "height": 800,
+        "resizable": true
+      }
+    ],
+    "allowlist": {
+      "all": true
+    },
+    "security": {
+      "csp": null
+    },
+    "bundle": {
+      "identifier": "dev.openhands.pdfeditor",
+      "active": true
+    },
+    "build": {
+      "beforeDevCommand": "cd ../frontend && npm run dev",
+      "beforeBuildCommand": "cd ../frontend && npm run build",
+      "devPath": "http://localhost:12000",
+      "distDir": "../frontend/dist"
+    }
+  }
+}
