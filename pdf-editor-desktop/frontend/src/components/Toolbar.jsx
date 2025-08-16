@@ -85,21 +85,21 @@ export default function Toolbar(){
     <div className="space-y-2">
       {isTauri ? (
         <>
-          <button className="w-full px-3 py-2 bg-blue-600 text-white rounded" onClick={mergeNative}>Merge PDFs</button>
-          <button className="w-full px-3 py-2 bg-gray-700 text-white rounded" onClick={rotateNative}>Rotate 90°</button>
-          <button className="w-full px-3 py-2 bg-emerald-600 text-white rounded" onClick={compressNative}>Compress</button>
+          <button className="w-full px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" onClick={mergeNative}>Merge PDFs</button>
+          <button className="w-full px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-800" onClick={rotateNative}>Rotate 90°</button>
+          <button className="w-full px-3 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700" onClick={compressNative}>Compress</button>
         </>
       ) : (
         <>
           <input ref={mergeInputRef} type="file" multiple accept="application/pdf" className="hidden" onChange={e=>{ const files = Array.from(e.target.files||[]); if(files.length) mergeWeb(files) }} />
-          <button className="w-full px-3 py-2 bg-blue-600 text-white rounded" onClick={()=>mergeInputRef.current?.click()}>Merge PDFs (web)</button>
+          <button className="w-full px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" onClick={()=>mergeInputRef.current?.click()}>Merge PDFs (web)</button>
           <input ref={rotateInputRef} type="file" accept="application/pdf" className="hidden" onChange={e=>{ const f = e.target.files?.[0]; if(f) rotateWeb(f) }} />
-          <button className="w-full px-3 py-2 bg-gray-700 text-white rounded" onClick={()=>rotateInputRef.current?.click()}>Rotate 90° (web)</button>
+          <button className="w-full px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-800" onClick={()=>rotateInputRef.current?.click()}>Rotate 90° (web)</button>
           <div className="text-xs text-gray-500">Compression requires desktop app.</div>
         </>
       )}
       {downloadUrl && (
-        <a className="block text-center px-3 py-2 bg-indigo-600 text-white rounded" href={downloadUrl} download>Download Result</a>
+        <a className="block text-center px-3 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700" href={downloadUrl} download>Download Result</a>
       )}
       <div className="text-xs text-gray-500 whitespace-pre-wrap">{status}</div>
     </div>

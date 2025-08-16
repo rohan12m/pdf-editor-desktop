@@ -20,23 +20,38 @@ export default function Dashboard(){
   }
 
   return (
-    <div className="flex">
-      <div className="w-72 border-r p-3 space-y-3">
-        <div>
+    <div className="flex h-[calc(100vh-60px)]">
+      <aside className="w-80 border-r p-4 space-y-4 bg-gray-50 dark:bg-gray-900/40">
+        <div className="space-y-2">
           <label className="block text-sm font-medium mb-1">Open PDF</label>
-          <input className="mb-2" type="file" accept="application/pdf" onChange={e=>onFile(e.target.files[0])} />
+          <input className="mb-2 w-full text-sm" type="file" accept="application/pdf" onChange={e=>onFile(e.target.files[0])} />
           <FileDrop onFiles={(files)=>onFile(files[0])} />
         </div>
-        <TauriGuard>
-          <Toolbar pdfFile={file} />
-        </TauriGuard>
+        <div className="space-y-2">
+          <div className="text-xs uppercase text-gray-500">Quick Tools</div>
+          <TauriGuard>
+            <Toolbar pdfFile={file} />
+          </TauriGuard>
+        </div>
         <div className="pt-4 border-t">
+          <div className="text-xs uppercase text-gray-500 mb-2">Annotate</div>
           <EditorTools file={file} onExport={handleExport} />
         </div>
-      </div>
-      <div className="flex-1 p-3">
-        {pdfUrl ? <PDFViewer url={pdfUrl} /> : <div className="text-gray-500">Drop or open a PDF to start.</div>}
-      </div>
+      </aside>
+      <section className="flex-1 p-6 overflow-auto bg-white dark:bg-gray-950">
+        {pdfUrl ? (
+          <div className="mx-auto max-w-[900px]">
+            <PDFViewer url={pdfUrl} />
+          </div>
+        ) : (
+          <div className="h-full grid place-items-center text-gray-500">
+            <div className="text-center">
+              <div className="text-2xl font-semibold mb-2">Drop or open a PDF to start</div>
+              <div className="text-sm">Use the panel on the left for quick tasks like merge or rotate.</div>
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   )
 }

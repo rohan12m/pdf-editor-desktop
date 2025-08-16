@@ -20,9 +20,11 @@ export default function EditorTools({ file, onExport }){
   return (
     <div className="space-y-2">
       <div>
-        <input className="w-full border p-2 rounded" placeholder="Text to add" value={text} onChange={e=>setText(e.target.value)} />
+        <label className="block text-xs text-gray-500 mb-1">Text</label>
+        <input className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Text to add" value={text} onChange={e=>setText(e.target.value)} />
       </div>
-      <button className="w-full px-3 py-2 bg-green-600 text-white rounded" onClick={addText}>Add Text to First Page</button>
+      <button className="w-full px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded disabled:opacity-50" onClick={addText} disabled={!file}>Add Text to First Page</button>
+      {!file && <div className="text-xs text-gray-400">Open a PDF first.</div>}
     </div>
   )
 }
