@@ -6,14 +6,17 @@ import App from './App.jsx'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Converter from './pages/Converter'
+import { isTauri } from './api/env'
 
-const router = createBrowserRouter([
+const routes = [
   { path: '/', element: <App />, children: [
-    { index: true, element: <Login /> },
+    { index: true, element: isTauri ? <Login /> : <Dashboard /> },
     { path: 'dashboard', element: <Dashboard /> },
     { path: 'converter', element: <Converter /> },
   ]}
-])
+]
+
+const router = createBrowserRouter(routes)
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
